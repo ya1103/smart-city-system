@@ -12,6 +12,7 @@ class HashTable{
         std::vector<std::list<std::pair<K, V>>> buckets;
         std::size_t itemCount;
     public:
+        //Constructor that creates the hash table based on number of slots(buckets) given
         HashTable(std::size_t count = 16) : buckets(count == 0 ? 1 : count), itemCount(0) {}
 
         //Gets the bucket index by its key

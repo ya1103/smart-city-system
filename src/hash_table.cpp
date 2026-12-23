@@ -14,8 +14,9 @@ inline std::size_t HashTable<K, V>::bucketIndex(const K &key) const
 template <typename K, typename V>
 void HashTable<K, V>::insert(const K &key, const V &value)
 {
+    auto indexedKey = bucketIndex(key);
     //Loop over the indexed bucket and look for all chained buckets with same index
-    for(std::pair<K, V>& eachElement: buckets[bucketIndex(key)])
+    for(auto& eachElement: buckets[indexedKey])
     {
         //Check if key matches the input one, if yes then override the value by the passed value
         if(key == eachElement.first)
@@ -27,7 +28,7 @@ void HashTable<K, V>::insert(const K &key, const V &value)
     }
     
     //If no key matched, then append it to the list at its index
-    buckets[bucketIndex(key)].emplace({key, value});
+    buckets[bucketIndex(key)].emplace(key, value);
 
     //Increment itemCounts and return safely
     itemCount++;
