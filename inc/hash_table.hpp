@@ -14,7 +14,12 @@ class HashTable{
     public:
         HashTable(std::size_t count = 16) : buckets(count == 0 ? 1 : count), itemCount(0) {}
 
+        //Gets the bucket index by its key
         std::size_t bucketIndex(const K& key) const;
+
+        //Inserts new bucket by its key and value
+        //If the bucket exists, it updates the value by overriding it, otherwise it creates a new one
+        void insert(const K& key, const V& value);
 };
 
 
