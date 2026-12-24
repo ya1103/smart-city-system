@@ -5,6 +5,7 @@
 #include <list>
 #include <functional>
 #include <cstddef>
+#include <memory>
 
 template <typename K, typename V>
 class HashTable{
@@ -21,6 +22,10 @@ class HashTable{
         //Inserts new bucket by its key and value
         //If the bucket exists, it updates the value by overriding it, otherwise it creates a new one
         void insert(const K& key, const V& value);
+
+        //Returns shared pointer to value binded to the key passed as parameter
+        //If no key matched, it returns nullptr, user is responsible to handle nullability
+        V* find(const K& key);
 };
 
 

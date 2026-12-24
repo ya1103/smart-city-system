@@ -34,3 +34,21 @@ void HashTable<K, V>::insert(const K &key, const V &value)
     itemCount++;
     return;
 }
+
+template <typename K, typename V>
+V* HashTable<K, V>::find(const K &key)
+{
+    auto indexedKey = bucketIndex(key);
+    for(auto& eachElement: buckets[indexedKey])
+    {
+        if(key == eachElement.first)
+        {
+            //This means we found the desired value, so return a pointer to it
+            return &eachElement.second;
+        }
+    }
+
+    //if not found then return the nullptr
+    return nullptr;
+
+}
