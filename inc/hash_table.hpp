@@ -26,6 +26,11 @@ class HashTable{
         //Returns shared pointer to value binded to the key passed as parameter
         //If no key matched, it returns nullptr, user is responsible to handle nullability
         V* find(const K& key);
+
+        //Searches for the key and deletes it with its value
+        //Returns true for successfull operation
+        //Returns false if key is invalid
+        bool erase(const K& key);
 };
 
 

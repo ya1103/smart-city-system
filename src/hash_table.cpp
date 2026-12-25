@@ -52,3 +52,23 @@ V* HashTable<K, V>::find(const K &key)
     return nullptr;
 
 }
+
+template <typename K, typename V>
+bool HashTable<K, V>::erase(const K &key)
+{
+    auto indexedKey = bucketIndex(key);
+    //Loop over the indexed bucket and look for all chained buckets with same index
+    for(auto it = buckets[indexedKey].begin(); it != buckets[indexedKey].end(); it++)
+    {
+        if(it->first == key)
+        {
+            //If key matches remove the pair safely and return
+            buckets[bucketIndex].erase(it);
+            itemCount--;
+            return true;
+        }
+    }
+    
+    //If key not found return false
+    return false;
+}
