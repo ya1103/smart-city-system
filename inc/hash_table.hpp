@@ -38,6 +38,9 @@ class HashTable{
 
         //Hashing function to hash a key of type int
         std::size_t hashKey(int key) const;
+
+        //Hashing function to hash a key of type string
+        std::size_t HashTable<K, V>::hashKey(const std::string& key) const;
 };
 
 

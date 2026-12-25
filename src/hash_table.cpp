@@ -82,7 +82,18 @@ std::size_t HashTable<K, V>::size() const
 template <typename K, typename V>
 std::size_t HashTable<K, V>::hashKey(int key) const
 {
-    //For int types we will use that hash function will be multiplying the key byitself and adding the key to it
+    //For int types we will return the key itself as hashed for simplicitly
     //Then return it as size_t
     return static_cast<std::size_t>(key);
+}
+
+template<typename K, typename V>
+std::size_t HashTable<K, V>::hashKey(const std::string& key) const
+{
+    //For string types we will use
+    std::size_t hash = 0;
+    for(const auto& eachChar: key){
+        hash = (hash * 31) + eachChar;
+    }  
+    return hash;
 }
