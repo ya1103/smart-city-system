@@ -31,6 +31,10 @@ class HashTable{
         //Returns true for successfull operation
         //Returns false if key is invalid
         bool erase(const K& key);
+
+
+        //Returns number of key-value pairs stored
+        std::size_t size() const;
 };
 
 

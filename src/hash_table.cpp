@@ -72,3 +72,9 @@ bool HashTable<K, V>::erase(const K &key)
     //If key not found return false
     return false;
 }
+
+template <typename K, typename V>
+std::size_t HashTable<K, V>::size() const
+{
+    return itemCount;
+}
