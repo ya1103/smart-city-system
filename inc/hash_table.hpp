@@ -35,6 +35,9 @@ class HashTable{
 
         //Returns number of key-value pairs stored
         std::size_t size() const;
+
+        //Hashing function to hash a key of type int
+        std::size_t hashKey(int key) const;
 };
 
 

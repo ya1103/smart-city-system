@@ -78,3 +78,11 @@ std::size_t HashTable<K, V>::size() const
 {
     return itemCount;
 }
+
+template <typename K, typename V>
+std::size_t HashTable<K, V>::hashKey(int key) const
+{
+    //For int types we will use that hash function will be multiplying the key byitself and adding the key to it
+    //Then return it as size_t
+    return static_cast<std::size_t>(key);
+}
