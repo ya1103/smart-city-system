@@ -1,0 +1,24 @@
+#ifndef ROADNETWORK_HPP
+#define ROADNETWORK_HPP
+
+#include <unordered_map>
+#include <vector>
+
+class RoadNetwork{
+    private:
+        //Graph data structure which represents adjacent list of each road with its weight
+        //Ex. we access road A, so it holds a route to B with weight 2.5 {B, 2.5}, then a rout to C with weight 3.2 {C, 3.2}
+        //And so on, until all adjacent routes of A ends up
+        std::unordered_map<int, std::vector<std::pair<int, double> > > adjList;
+
+        //Method which trys to add destination to our map, if already exists it will keep it untouched
+        //It should be called when adding new road
+        void addLocation(int newLocation);
+
+    public:
+        //Method which adds a route with its weight from a starting point to ending point
+        void addRoad(int from, int to, double weight);
+
+};
+
+#endif
