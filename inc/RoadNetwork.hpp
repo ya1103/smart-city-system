@@ -24,6 +24,10 @@ class RoadNetwork{
         //Returns false if route not found
         bool removeRoad(int from, int to);
 
+        //Method which updates route's weight, while preserving the locations itself
+        //Returns true if route found and updated successfully
+        //Returns false if route not found
+        bool updateRoadWeight(int from, int to, double newWeight);
 };
 
 #endif

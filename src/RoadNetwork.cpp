@@ -41,3 +41,31 @@ bool RoadNetwork::removeRoad(int from, int to)
     return false;
     
 }
+
+bool RoadNetwork::updateRoadWeight(int from, int to, double newWeight)
+{
+    //find the origin node "from"
+    auto it = adjList.find(from);
+
+    //if not found then return false indicating failed process
+    if(it == adjList.end())
+    {
+        return false;
+    }
+
+    auto& listOfAdjacents = it->second;
+
+    //Search for the destination node "to"
+    //if found update and return true
+    for(auto roadIt = listOfAdjacents.begin(); roadIt != listOfAdjacents.end(); roadIt++)
+    {
+        if(roadIt->first == to)
+        {
+            roadIt->second = newWeight;
+            return true;
+        }
+    }
+
+    //if not found then return false indicating failed process
+    return false;
+}
