@@ -19,6 +19,11 @@ class RoadNetwork{
         //Method which adds a route with its weight from a starting point to ending point
         void addRoad(int from, int to, double weight);
 
+        //Method which removes a route, while preserving the locations itself
+        //Returns true if route found and removed successfully
+        //Returns false if route not found
+        bool removeRoad(int from, int to);
+
 };
 
 #endif
