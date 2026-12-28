@@ -133,3 +133,31 @@ std::vector<int> RoadNetwork::reachableLocationsBFS(int start) const
     }
     return traversalOrder;
 }
+
+std::vector<int> RoadNetwork::reachableLocationsDFS(int start) const
+{
+    //Array which holds the reachable locations from start node
+    //This will be returned, initially empty
+    std::vector<int> traversalOrder;
+
+    //Set which tracks visisted nodes to avoid infinite loop checks on nodes
+    std::unordered_set<int> visitedNodes;
+
+    //Check if starting node is valid
+    if(adjList.find(start) == adjList.end())
+    {
+        //If invalid return the empty vector
+        return traversalOrder;
+    }
+
+    //Recursive function call
+    visitDFS(start, visitedNodes, traversalOrder);
+
+    return traversalOrder;
+}
+
+
+void RoadNetwork::visitDFS(int startingNode, std::unordered_set<int> &visitedNodes, std::vector<int> &order) const
+{
+
+}

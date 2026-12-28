@@ -15,6 +15,11 @@ class RoadNetwork{
         //It should be called when adding new road
         void addLocation(int newLocation);
 
+        //Recursive function which implements the DFS for reachableLocationsDFS
+        void visitDFS(int startingNode, 
+                        std::unordered_set<int>& visitedNodes, 
+                        std::vector<int>& order) const;
+
     public:
         //Method which adds a route with its weight from a starting point to ending point
         void addRoad(int from, int to, double weight);
@@ -32,6 +37,11 @@ class RoadNetwork{
         //Method which searches all routes from a starting point using BFS
         //Returns vector of each reachable location
         std::vector<int> reachableLocationsBFS(int start) const;
+
+        
+        //Method which searches all routes from a starting point using BFS
+        //Returns vector of each reachable location
+        std::vector<int> reachableLocationsDFS(int start) const;
 };
 
 #endif
