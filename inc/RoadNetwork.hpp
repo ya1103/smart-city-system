@@ -28,6 +28,10 @@ class RoadNetwork{
         //Returns true if route found and updated successfully
         //Returns false if route not found
         bool updateRoadWeight(int from, int to, double newWeight);
+
+        //Method which searches all routes from a starting point using BFS
+        //Returns vector of each reachable location
+        std::vector<int> reachableLocationsBFS(int start) const;
 };
 
 #endif

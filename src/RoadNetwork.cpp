@@ -1,6 +1,8 @@
 #include "RoadNetwork.hpp"
 #include <stdexcept>
 #include <iostream>
+#include <unordered_set>
+#include <queue>
 
 void RoadNetwork::addLocation(int newLocation)
 {
@@ -68,4 +70,66 @@ bool RoadNetwork::updateRoadWeight(int from, int to, double newWeight)
 
     //if not found then return false indicating failed process
     return false;
+}
+
+std::vector<int> RoadNetwork::reachableLocationsBFS(int start) const
+{
+    //Set which tracks visisted nodes to avoid infinite loop checks on nodes
+    std::unordered_set<int> visitedNodes;
+
+    //data structure which handles order of execution
+    std::queue<int> queueNodes;
+
+    //Array which holds the reachable locations from start node
+    //This will be returned, initially empty
+    std::vector<int> traversalOrder{};
+
+    //Check if start is valid
+    if(adjList.find(start) == adjList.end())
+    {
+        //If invalid return the empty vector
+        return traversalOrder;
+    }
+
+    //Push the starting node to the queue
+    queueNodes.push(start);
+
+    //Add the first element to the visited nodes
+    visitedNodes.insert(start);
+
+    //Loop until the queue is empty
+    while(!queueNodes.empty())
+    {
+        //Save the element which will be discovered and remove it from the queue
+        int toBeDiscovered = queueNodes.front();
+        queueNodes.pop();
+
+        //Push the element to traversalOrder
+        traversalOrder.push_back(toBeDiscovered);
+
+        //Get the element to be discovered from the adjList
+        auto adjListIterator = adjList.find(toBeDiscovered);
+
+        //Iterator should not be invalid based on class methods implementation
+        //Extra safety check
+        if(adjListIterator != adjList.end())
+        {
+            //Get the vector holding all children nodes, which is a pair of routeId and weight
+            //Loop over each child
+            for(const auto& eachChild : adjListIterator->second)
+            {
+                //Try to insert the child node to the set
+                //If operation was successful this means it was not discovered before
+                //Hence add it to the queue
+                if((visitedNodes.insert(eachChild.first)).second)
+                {
+                    queueNodes.push(eachChild.first);
+                }
+            }
+        } else{
+            continue;
+        }
+
+    }
+    return traversalOrder;
 }
