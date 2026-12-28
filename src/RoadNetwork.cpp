@@ -150,6 +150,9 @@ std::vector<int> RoadNetwork::reachableLocationsDFS(int start) const
         return traversalOrder;
     }
 
+    //Add starting node to set
+    visitedNodes.insert(start);
+
     //Recursive function call
     visitDFS(start, visitedNodes, traversalOrder);
 
@@ -159,5 +162,28 @@ std::vector<int> RoadNetwork::reachableLocationsDFS(int start) const
 
 void RoadNetwork::visitDFS(int startingNode, std::unordered_set<int> &visitedNodes, std::vector<int> &order) const
 {
+    //Get the element to be discovered from the adjList
+    auto adjListIterator = adjList.find(startingNode);
+
+    //Iterator should not be invalid based on class methods implementation
+    //Extra safety check
+    if(adjListIterator != adjList.end())
+    {
+        //Add the node to the order array
+        order.push_back(startingNode);
+
+        //Get the vector holding all children nodes, which is a pair of routeId and weight
+        //Loop over each child
+        for(const auto& eachChild : adjListIterator->second)
+        {
+            //Try to insert the child node to the set
+            //If operation was successful this means it was not discovered before
+            //Hence recall the recursive function
+            if((visitedNodes.insert(eachChild.first)).second)
+            {
+                visitDFS(eachChild.first, visitedNodes, order);
+            }
+        }
+    }
 
 }
