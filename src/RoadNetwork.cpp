@@ -3,6 +3,8 @@
 #include <iostream>
 #include <unordered_set>
 #include <queue>
+#include <limits>
+#include <algorithm>
 
 void RoadNetwork::addLocation(int newLocation)
 {
@@ -186,4 +188,80 @@ void RoadNetwork::visitDFS(int startingNode, std::unordered_set<int> &visitedNod
         }
     }
 
+}
+
+DijkstraResult RoadNetwork::dijkstra(int start) const
+{
+
+    //Priority queue to discover next the least cost node
+    std::priority_queue<std::pair<double, int> , std::vector<std::pair<double, int> >, std::greater<std::pair<double, int> > > minQueue;
+    
+    //Data structure which will hold all routes from starting point with the least cost
+    std::unordered_map<int, double> routeCost;
+
+    //Data structure which holds each lowest cost node with its predecessor
+    std::unordered_map<int, int> predecessors;
+
+    //Declare the returning result
+    DijkstraResult result;
+
+    //Check if start is valid
+    if(adjList.find(start) == adjList.end())
+    {
+        return result;
+    }
+
+    //initialze all nodes to infinite
+    for(const auto& eachNode: adjList )
+    {
+       routeCost.insert({eachNode.first, std::numeric_limits<double>::infinity()});    
+    }
+
+    //set the starting node cost to zero
+    routeCost[start] = 0;
+
+
+    //Add first node to the queue
+    minQueue.push({0.0, start});
+
+
+    //Loop until the queue is empty
+    while(!minQueue.empty())
+    {
+        //Save the highest priority element
+        auto qElement = minQueue.top();
+
+        //pop the element from the queue before execution
+        minQueue.pop();
+
+        //Check if qElement is outdated, if so it should be skipped to avoid useless overhead
+        if (qElement.first > routeCost.at(qElement.second))
+        {
+            continue;
+        }
+
+        //Find the element in the adjList by second as it's the id
+        auto it = adjList.find(qElement.second);
+
+        //Loop over adjacent elements to current node
+        for(auto& eachNode: it->second)
+        {
+            //Check cost to them, if lower than routeCost map then update it
+            //Search route cost by key of node by first
+            if(qElement.first + eachNode.second < routeCost[eachNode.first])
+            {
+                routeCost[eachNode.first] = qElement.first + eachNode.second;
+
+                //Add the visited node to the priority queue
+                minQueue.push({routeCost[eachNode.first], eachNode.first});
+
+                //Add the visited node with its predecessor
+                predecessors[eachNode.first] = qElement.second;
+            }
+
+        }
+    }
+    result.distances = routeCost;
+    result.predecessors = predecessors;
+    return result;
 }

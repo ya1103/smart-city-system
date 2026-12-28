@@ -42,6 +42,18 @@ class RoadNetwork{
         //Method which searches all routes from a starting point using BFS
         //Returns vector of each reachable location
         std::vector<int> reachableLocationsDFS(int start) const;
+
+
+        //Method that returns least cost to all routes from starting point
+        DijkstraResult dijkstra(int start) const;
+};
+
+//Struct which holds result from dijkstra search method
+struct DijkstraResult{
+    //Data structure which will hold all routes from starting point with the least cost
+    std::unordered_map<int, double> distances;
+    //Data structure which holds each lowest cost node with its predecessor
+    std::unordered_map<int, int> predecessors;
 };
 
 #endif
