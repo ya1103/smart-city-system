@@ -5,6 +5,7 @@
 #include <queue>
 #include <limits>
 #include <algorithm>
+#include <cmath>
 
 void RoadNetwork::addLocation(int newLocation)
 {
@@ -264,4 +265,52 @@ DijkstraResult RoadNetwork::dijkstra(int start) const
     result.distances = routeCost;
     result.predecessors = predecessors;
     return result;
+}
+
+std::vector<int> RoadNetwork::reconstructPath(int start, int destination, const DijkstraResult &result) const
+{
+    //Array which holds path from destination to start
+    //Should be reversed before returning
+    std::vector<int> path;
+    
+    //Check if start and destination are valid
+    if(result.distances.find(start) == result.distances.end() || result.distances.find(destination) == result.distances.end())
+    {
+        //Return empty if start or desitnation are invalid
+        return path;
+    }
+
+    //Check if destination cost is infinite
+    if (!std::isfinite(result.distances.at(destination)))
+    {
+        return {};
+    }
+
+    //Start from destination and go backwards
+    int current = destination;
+
+    //Loop until current equals to start node
+    while(current != start)
+    {
+        //push current to the path
+        path.push_back(current);
+
+        //Check if the predecessor is valid
+        auto it = result.predecessors.find(current);
+
+        if (it == result.predecessors.end())
+        {
+            //return if not valid
+            return {};
+        }
+        //else reassign current
+        current = it->second;
+    }
+
+    //push start(current) to the path
+    path.push_back(current);
+
+    std::reverse(path.begin(), path.end());
+
+    return path;
 }

@@ -46,6 +46,12 @@ class RoadNetwork{
 
         //Method that returns least cost to all routes from starting point
         DijkstraResult dijkstra(int start) const;
+
+        //Method which constructs the result from dijkstra, to form the path from start to destination
+        std::vector<int> reconstructPath(int start,
+                                            int destination,
+                                            const DijkstraResult& result
+                                        ) const;
 };
 
 //Struct which holds result from dijkstra search method
