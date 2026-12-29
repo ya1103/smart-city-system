@@ -48,6 +48,10 @@ class RoadNetwork{
         //Method that returns least cost to all routes from starting point
         DijkstraResult dijkstra(int start) const;
 
+        //Method that returns least cost to all routes even with negative weights
+        //Handles negative cycles too
+        BellmanFordResult bellman(int start) const;
+
         //Method which constructs the result from dijkstra, to form the path from start to destination
         std::vector<int> reconstructPath(int start,
                                             int destination,
@@ -67,6 +71,13 @@ struct DijkstraResult{
     std::unordered_map<int, double> distances;
     //Data structure which holds each lowest cost node with its predecessor
     std::unordered_map<int, int> predecessors;
+};
+
+//Struct which holds result from bellman search method
+//Inherits from Dijkstra as it has the same structure, added to that a flag to indicate negative cycles
+struct BellmanFordResult final: DijkstraResult{
+    //This flag is set when bellman method detects a negative cycle
+    bool hasNegativeCycle;
 };
 
 //Struct which defines shape of an Edge

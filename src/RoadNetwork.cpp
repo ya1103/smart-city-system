@@ -267,6 +267,94 @@ DijkstraResult RoadNetwork::dijkstra(int start) const
     return result;
 }
 
+BellmanFordResult RoadNetwork::bellman(int start) const
+{
+    //Data structure which will hold all routes from starting point with the least cost
+    std::unordered_map<int, double> routeCost;
+
+    //Data structure which holds each lowest cost node with its predecessor
+    std::unordered_map<int, int> predecessors;
+
+    //Declare the returning result
+    BellmanFordResult result;
+
+    //Check if start is valid
+    if(adjList.find(start) == adjList.end())
+    {
+        return result;
+    }
+
+    //initialze all nodes to infinite
+    for(const auto& eachNode: adjList )
+    {
+       routeCost.insert({eachNode.first, std::numeric_limits<double>::infinity()});    
+    }
+
+    //set the starting node cost to zero
+    routeCost[start] = 0;
+
+    //fetch number of vertices in our road network map
+    std::size_t numberOfVertices = adjList.size();
+
+    // Relax all edges up to V - 1 times
+    for(std::size_t counter = 1; counter < numberOfVertices; counter++)
+    {
+        //Loop over all nodes and update routeCost table
+        for(auto& eachNodeInList: adjList)
+        {
+            //Skip current node if it is still infinite, as it will never update the route cost table
+            if (!std::isfinite(routeCost.at(eachNodeInList.first)))
+            {
+                continue;
+            }
+            
+            //Loop over adjacent elements to current node
+            for(auto& eachNodeInAdj: eachNodeInList.second)
+            {
+                //Check cost to them, if lower than routeCost map then update it
+                //Search route cost by key of node by first
+                if(routeCost[eachNodeInList.first] + eachNodeInAdj.second < routeCost[eachNodeInAdj.first])
+                {
+                    //If true then update the cost of and predecessor of the adj node in the route cost table
+                    routeCost[eachNodeInAdj.first] = routeCost[eachNodeInList.first] + eachNodeInAdj.second;
+
+                    //Add the visited node with its predecessor
+                    predecessors[eachNodeInAdj.first] = eachNodeInList.first;
+                }
+            }
+        }
+    }
+
+    //Assign result before checks and returning
+    result.distances = routeCost;
+    result.predecessors = predecessors;
+    result.hasNegativeCycle = false; //Assumed to be false until we check it
+
+    for (const auto& node : adjList) // Check for a reachable negative cycle
+    {
+        int from = node.first;
+
+        if (!std::isfinite(routeCost.at(from)))
+        {
+            continue;
+        }
+
+        for (const auto& road : node.second)
+        {
+            int to = road.first;
+            double weight = road.second;
+
+            if (routeCost.at(from) + weight < routeCost.at(to))
+            {
+                result.hasNegativeCycle = true;
+                return result;
+            }
+        }
+    }
+
+    return result;
+}
+
 std::vector<int> RoadNetwork::reconstructPath(int start, int destination, const DijkstraResult &result) const
 {
     //Array which holds path from destination to start
