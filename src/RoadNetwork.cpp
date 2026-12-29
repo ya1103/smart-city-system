@@ -314,3 +314,29 @@ std::vector<int> RoadNetwork::reconstructPath(int start, int destination, const 
 
     return path;
 }
+
+std::vector<Edge> RoadNetwork::kruskalMST(std::vector<Edge> edges, const std::vector<int> &nodes)
+{
+    //First step we sort the edges based on weight as it's a prequisite for kruskal 
+    std::sort(edges.begin(), edges.end(), [](const auto& e1, const auto& e2)
+                                            {
+                                                return e1.weight < e2.weight;
+                                            } );
+
+    //Disjoint set which tracks and maintains non-cyclic MST graph
+    DisjointSet dsu(nodes); //pass nodes so it initializes each node
+
+
+    //Array of edges which holds the MST result, to be returned
+    std::vector<Edge> mst;
+
+    for(auto& eachEdge: edges)
+    {
+        if(dsu.unite(eachEdge.from, eachEdge.to))
+        {
+            mst.push_back(eachEdge);
+        }
+    }
+
+    return mst;
+}

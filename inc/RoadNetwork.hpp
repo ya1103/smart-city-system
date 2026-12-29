@@ -3,6 +3,7 @@
 
 #include <unordered_map>
 #include <vector>
+#include "disjoint_set.hpp"
 
 class RoadNetwork{
     private:
@@ -52,6 +53,12 @@ class RoadNetwork{
                                             int destination,
                                             const DijkstraResult& result
                                         ) const;
+
+        //Method which constructs MST for edges and nodes passed to it
+        //Return array of each Edge
+        std::vector<Edge> kruskalMST(std::vector<Edge> edges,
+                                    const std::vector<int>& nodes
+                                    );
 };
 
 //Struct which holds result from dijkstra search method
@@ -60,6 +67,13 @@ struct DijkstraResult{
     std::unordered_map<int, double> distances;
     //Data structure which holds each lowest cost node with its predecessor
     std::unordered_map<int, int> predecessors;
+};
+
+//Struct which defines shape of an Edge
+struct Edge {
+    int from;
+    int to;
+    double weight;
 };
 
 #endif
