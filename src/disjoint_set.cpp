@@ -1,5 +1,13 @@
 #include "disjoint_set.hpp"
 
+DisjointSet::DisjointSet(const std::vector<int> &nodes)
+{
+    for(auto& eachElement: nodes)
+    {
+        parent[eachElement] = eachElement;
+    }
+}
+
 int DisjointSet::find(int startingNode)
 {
     int current = startingNode;

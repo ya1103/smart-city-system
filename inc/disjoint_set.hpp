@@ -2,6 +2,7 @@
 #define DISJOINT_SET_HPP
 
 #include <unordered_map>
+#include <vector>
 
 class DisjointSet{
     private:
@@ -9,6 +10,10 @@ class DisjointSet{
         std::unordered_map<int, int> parent; 
 
     public:
+
+        //Constructor that initializes all vector elements to self-nodes, so their parent node are themselves
+        explicit DisjointSet(const std::vector<int>& nodes);
+        
         //Method which returns id of root node, starting from any child node
         int find(int startingNode);
 
